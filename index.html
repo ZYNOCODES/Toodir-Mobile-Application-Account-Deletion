@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Deletion - Toodir</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1C30A4 0%, #2563eb 100%);
+            color: white;
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px auto;
+            display: block;
+            border-radius: 20px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .content {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+        }
+
+        .intro {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #f1f3f4;
+            border-radius: 8px;
+            border-left: 4px solid #1C30A4;
+        }
+
+        .section {
+            margin-bottom: 30px;
+        }
+
+        .section h2 {
+            font-size: 1.5rem;
+            color: #1C30A4;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #e9ecef;
+        }
+
+        .section h3 {
+            font-size: 1.2rem;
+            color: #374151;
+            margin-bottom: 10px;
+            margin-top: 20px;
+        }
+
+        .section p {
+            margin-bottom: 15px;
+            color: #555;
+            font-size: 1rem;
+        }
+
+        .step-container {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .step:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        .step-number {
+            background: #1C30A4;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+
+        .step-title {
+            font-weight: 600;
+            color: #374151;
+            margin-bottom: 8px;
+        }
+
+        .step-description {
+            color: #6B7280;
+            font-size: 0.95rem;
+        }
+
+        .warning-box {
+            background: #FEF2F2;
+            border: 1px solid #FECACA;
+            border-left: 4px solid #EF4444;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .warning-box h3 {
+            color: #DC2626;
+            margin-bottom: 10px;
+        }
+
+        .warning-box p {
+            color: #7F1D1D;
+            margin-bottom: 8px;
+        }
+
+        .data-list {
+            margin: 15px 0;
+            padding-left: 20px;
+        }
+
+        .data-item {
+            margin-bottom: 8px;
+            color: #555;
+            position: relative;
+        }
+
+        .data-item::before {
+            content: "•";
+            color: #1C30A4;
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+        }
+
+        .retention-info {
+            background: #F0F9FF;
+            border: 1px solid #BAE6FD;
+            border-left: 4px solid #0EA5E9;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .retention-info h3 {
+            color: #0C4A6E;
+            margin-bottom: 10px;
+        }
+
+        .contact-info {
+            background: #1C30A4;
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .contact-info h3 {
+            margin-bottom: 10px;
+        }
+
+        .contact-email {
+            color: #a5b4fc;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-email:hover {
+            color: white;
+            text-decoration: underline;
+        }
+
+        .footer {
+            text-align: center;
+            color: #666;
+            padding: 20px;
+            border-top: 1px solid #e9ecef;
+            margin-top: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .content {
+                padding: 20px;
+            }
+            
+            .header {
+                padding: 30px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="./icon.png" alt="Toodir Logo" class="logo">
+            <h1>Account Deletion</h1>
+            <p>How to delete your Toodir account and data</p>
+        </div>
+
+        <div class="content">
+            <div class="intro">
+                This page explains how to request the deletion of your Toodir account and all associated data. The process is designed to be secure and ensure that you truly want to delete your account permanently.
+            </div>
+
+            <div class="section">
+                <h2>How to Delete Your Account</h2>
+                <p>To delete your Toodir account, follow these steps within the mobile application:</p>
+                
+                <div class="step-container">
+                    <div class="step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <div class="step-title">Open Your Profile</div>
+                            <div class="step-description">Launch the Toodir app and tap on your profile picture or avatar in the top section of the screen.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <div class="step-title">Navigate to Profile Details</div>
+                            <div class="step-description">From the profile menu, select "Profile Details" or "Profile Information" to access your account settings.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <div class="step-title">Enable Edit Mode</div>
+                            <div class="step-description">Tap the "Edit" button in the top-right corner of the profile information screen to enable editing mode.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <div class="step-title">Scroll to Danger Zone</div>
+                            <div class="step-description">Scroll down to the bottom of the page to find the "Danger Zone" section containing account deletion options.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <div class="step-title">Initiate Account Deletion</div>
+                            <div class="step-description">Tap the red "Delete Account" button to start the account deletion process.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="step">
+                        <div class="step-number">6</div>
+                        <div class="step-content">
+                            <div class="step-title">Complete Verification Process</div>
+                            <div class="step-description">Follow the three-step verification process:
+                                <br>• Review the warning about permanent data deletion
+                                <br>• Type the confirmation phrase "delete my account"
+                                <br>• Enter your current password to authorize the deletion
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="warning-box">
+                <h3>Important Warning</h3>
+                <p><strong>Account deletion is permanent and cannot be undone.</strong></p>
+                <p>Once you confirm the deletion, your account and all associated data will be permanently removed from our servers within 30 days.</p>
+                <p>You will not be able to recover your account, data, or any content after deletion is complete.</p>
+            </div>
+
+            <div class="section">
+                <h2>Data That Will Be Deleted</h2>
+                <p>When you delete your account, the following data will be permanently removed:</p>
+                
+                <div class="data-list">
+                    <div class="data-item">Profile information (name, email, phone number, birth date)</div>
+                    <div class="data-item">Profile pictures and uploaded images</div>
+                    <div class="data-item">All projects, tasks, and habits you've created</div>
+                    <div class="data-item">Project collaborations and shared content</div>
+                    <div class="data-item">Messages and communications with other users</div>
+                    <div class="data-item">Account settings and preferences</div>
+                    <div class="data-item">Usage statistics and activity history</div>
+                    <div class="data-item">Reminder and notification settings</div>
+                </div>
+            </div>
+
+            <div class="retention-info">
+                <h3>Data Retention Policy</h3>
+                <p><strong>Deletion Timeline:</strong> Your account and personal data will be completely deleted within 30 days of confirming the deletion request.</p>
+                <p><strong>Backup Retention:</strong> For security and legal compliance purposes, encrypted backups containing your data may be retained for up to 90 days before being permanently purged from all systems.</p>
+                <p><strong>Legal Requirements:</strong> In rare cases where required by law, certain data may be retained longer to comply with legal obligations, but this data will not be accessible or used for any other purposes.</p>
+            </div>
+
+            <div class="section">
+                <h2>Before You Delete</h2>
+                <p>Consider these alternatives before permanently deleting your account:</p>
+                
+                <div class="data-list">
+                    <div class="data-item"><strong>Export Your Data:</strong> Download any important projects, tasks, or data you want to keep before deletion</div>
+                    <div class="data-item"><strong>Temporary Break:</strong> Consider simply logging out and taking a break instead of permanent deletion</div>
+                    <div class="data-item"><strong>Privacy Settings:</strong> Review and adjust your privacy settings if privacy is your main concern</div>
+                    <div class="data-item"><strong>Account Deactivation:</strong> Contact support if you prefer to temporarily deactivate rather than delete your account</div>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>Need Help?</h2>
+                <p>If you're having trouble with the deletion process or have questions about what data will be deleted, please contact our support team. We're here to help ensure you understand the implications of account deletion.</p>
+            </div>
+
+            <div class="contact-info">
+                <h3>Contact Support</h3>
+                <p>For assistance with account deletion or questions about this process:</p>
+                <a href="mailto:toodirapp@gmail.com" class="contact-email">toodirapp@gmail.com</a>
+                <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">
+                    Response time: Within 24-48 hours
+                </p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2025 Toodir by Increadz. All rights reserved.</p>
+            <p style="margin-top: 10px; font-size: 0.9rem;">
+                Last updated: September 1, 2025
+            </p>
+        </div>
+    </div>
+</body>
+</html>
